@@ -1,0 +1,63 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+<section class="home">
+  <div class="home-inner">
+    <!-- HERO TEXT -->
+    <div class="home-text">
+      <h1>Fresh Fruits & Vegetables</h1>
+      <p>Your trusted online store for fresh and quality products.</p>
+      <a href="/all/" class="hero-btn">Shop Now</a>
+    </div>
+
+    <!-- HERO IMAGE -->
+    <div class="home-image">
+      <img src="{% static 'images/all.jpg' %}" alt="Fresh Products" />
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     CATEGORY GRID
+========================= -->
+<div class="home-grid">
+  <div class="grid-card">
+    <div class="card-img">
+      <img src="{% static 'images/fruits.jpg' %}" alt="Fresh Fruits" />
+    </div>
+    <h3>Fresh Fruits</h3>
+    <p>Organic & farm fresh fruits</p>
+    <a href="/fruits/">Shop Now</a>
+  </div>
+
+  <div class="grid-card">
+    <div class="card-img">
+      <img src="{% static 'images/vegitables.jpg' %}" alt="Vegetables" />
+    </div>
+    <h3>Vegetables</h3>
+    <p>Healthy daily vegetables</p>
+    <a href="/vegitables/">Shop Now</a>
+  </div>
+
+  <div class="grid-card">
+    <div class="card-img">
+      <img src="{% static 'images/dairy.jpg' %}" alt="Dairy Products" />
+    </div>
+    <h3>Dairy Products</h3>
+    <p>Milk, butter & more</p>
+    <a href="/dairy/">Shop Now</a>
+  </div>
+
+  <div class="grid-card">
+    <div class="card-img">
+      <img src="{% static 'images/all.jpg' %}" alt="All Products" />
+    </div>
+    <h3>All Products</h3>
+    <p>Explore everything</p>
+    <a href="/all/">View All</a>
+  </div>
+</div>
+
+{% endblock %}

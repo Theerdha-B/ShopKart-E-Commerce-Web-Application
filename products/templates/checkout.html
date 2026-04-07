@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  {% if items %}
+  <div class="checkout-items">
+    {% for item in items %}
+    <div class="checkout-item">
+      <span class="product-name">{{ item.product.name }}</span>
+      <span class="product-qty">× {{ item.quantity }}</span>
+      <span class="product-price">₹{{ item.subtotal }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="checkout-total">
+    <h3>Total: ₹{{ total }}</h3>
+  </div>
+
+  <form method="POST" action="{% url 'place_order' %}">
+    {% csrf_token %}
+    <button type="submit" class="checkout-btn">Proceed to Payment</button>
+  </form>
+
+  {% else %}
+  <p class="empty-msg">No items to checkout.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

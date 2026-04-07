@@ -1,0 +1,36 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+<div class="payment-container">
+  <h2>Payment Details</h2>
+
+  <form method="POST" action="{% url 'payment' %}" class="payment-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="card_number">Card Number</label>
+      <input
+        type="text"
+        id="card_number"
+        name="card_number"
+        class="form-input"
+        placeholder="1234 5678 9012 3456"
+        maxlength="19"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="upi">UPI ID</label>
+      <input
+        type="text"
+        id="upi"
+        name="upi"
+        class="form-input"
+        placeholder="example@upi"
+        required
+      />
+    </div>
+
+    <button type="submit" class="pay-btn">Pay Now</button>
+  </form>
+</div>
+{% endblock %}

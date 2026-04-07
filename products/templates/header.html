@@ -1,0 +1,28 @@
+{% load static %}
+<header class="header">
+  <div class="header-container">
+    <a href="{% url 'home' %}" class="logo">
+      <img src="{% static 'logo.png' %}" alt="ShopKart" />
+      <span>ShopKart</span>
+    </a>
+    <div class="search-box">
+      <form method="GET" action="{% url 'search' %}">
+        <input type="text" name="search" placeholder="Search products..." />
+        <button type="submit">🔍</button>
+      </form>
+    </div>
+
+    <nav class="nav">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'products' %}">Products</a>
+      <a href="{% url 'cart' %}" class="cart-link">🛒 Cart</a>
+
+      {% if user.is_authenticated %}
+      <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+      {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Signup</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>

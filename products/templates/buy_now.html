@@ -1,0 +1,6 @@
+{% load static %} {%extends 'base.html' %}
+<h2>Buy Now Page</h2>
+<p>Product ID: {{ product_id }}</p>
+<p>Product Name: {{ product.name }}</p>
+<p>price: ₹{{ product.price }}</p>
+<a href="{% url 'cart' %}" class="btn"> Proceed to Cart</a>

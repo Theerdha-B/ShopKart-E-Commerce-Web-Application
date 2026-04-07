@@ -1,0 +1,41 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+
+  <div class="sub-nav">
+      <a href="{% url 'all' %}">All</a>
+      <a href="{% url 'fruits' %}">Fresh Fruits</a>
+      <a href="{% url 'vegitables' %}">Vegitables</a>
+      <a href="{% url 'dairy' %}">Dairy Products</a>
+  </div>
+  <div class="product-container">
+      {% for product in products %}
+
+      <div class="product-card">
+        <h1 class="product-name">{{ product.name }}</h1>
+
+        <div class="product-images">
+          {% for img in product.images.all %}
+          <img src="{{ img.image.url }}" />
+          {% empty %}
+          <p class="no-image">No image available</p>
+          {% endfor %}
+        </div>
+
+        <p class="product-details">{{ product.details }}</p>
+        <p class="product-price">₹{{ product.price }}</p>
+
+        <div class="product-actions">
+          <a href="{% url 'add_to_cart' product.id %}" class="btn cart-btn">
+            Add to Cart
+          </a>
+          <a href="{% url 'buy_now' product.id %}" class="btn buy-btn">
+            Buy Now
+          </a>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+    {% endblock %}
+
+  </div>
